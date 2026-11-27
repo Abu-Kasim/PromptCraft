@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>PromptCraft</AssemblyName>
+    <RootNamespace>PromptCraft.App</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.*" />
+  </ItemGroup>
+
+  <Target Name="RemoveWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="Microsoft.Web.WebView2.Wpf" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="..\index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="..\styles.css" LogicalName="styles.css" />
+    <EmbeddedResource Include="..\data\seed-embedded.js" LogicalName="data/seed-embedded.js" />
+    <EmbeddedResource Include="..\data\library.seed.json" LogicalName="data/library.seed.json" />
+    <EmbeddedResource Include="..\data\recipes.json" LogicalName="data/recipes.json" />
+    <EmbeddedResource Include="..\data\categories.json" LogicalName="data/categories.json" />
+    <EmbeddedResource Include="..\js\storage.js" LogicalName="js/storage.js" />
+    <EmbeddedResource Include="..\js\variables.js" LogicalName="js/variables.js" />
+    <EmbeddedResource Include="..\js\adapters.js" LogicalName="js/adapters.js" />
+    <EmbeddedResource Include="..\js\composer.js" LogicalName="js/composer.js" />
+    <EmbeddedResource Include="..\js\recipes.js" LogicalName="js/recipes.js" />
+    <EmbeddedResource Include="..\js\linter.js" LogicalName="js/linter.js" />
+    <EmbeddedResource Include="..\js\rewrite.js" LogicalName="js/rewrite.js" />
+    <EmbeddedResource Include="..\js\diff.js" LogicalName="js/diff.js" />
+    <EmbeddedResource Include="..\js\seed.js" LogicalName="js/seed.js" />
+    <EmbeddedResource Include="..\js\library.js" LogicalName="js/library.js" />
+    <EmbeddedResource Include="..\js\export.js" LogicalName="js/export.js" />
+    <EmbeddedResource Include="..\js\open.js" LogicalName="js/open.js" />
+    <EmbeddedResource Include="..\js\ui.js" LogicalName="js/ui.js" />
+    <EmbeddedResource Include="..\js\forge-view.js" LogicalName="js/forge-view.js" />
+    <EmbeddedResource Include="..\js\library-view.js" LogicalName="js/library-view.js" />
+    <EmbeddedResource Include="..\js\app.js" LogicalName="js/app.js" />
+  </ItemGroup>
+
+</Project>

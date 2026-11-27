@@ -1,0 +1,21 @@
+[package]
+name = "promptcraft"
+version = "0.5.0"
+edition = "2021"
+description = "محرك PromptCraft لتوليد البرومبتات"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[bin]]
+name = "promptcraft"
+path = "src/main.rs"
+
+[[bin]]
+name = "promptcraft-app"
+path = "src/desktop.rs"
